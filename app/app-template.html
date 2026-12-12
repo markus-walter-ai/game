@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/500.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{
   --bg:#06080b;--panel:#0d1217;--panel2:#121a21;--line:#1f2b35;--text:#e8eef2;--sub:#8b9aa5;
@@ -59,6 +60,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .caption{position:absolute;left:18px;right:78px;top:14px;z-index:5;font:500 10px/1.4 var(--mono);color:#ffffffc0;letter-spacing:.04em;text-shadow:0 1px 6px #000}
 .rec{position:absolute;right:16px;top:14px;z-index:5;display:flex;gap:6px;align-items:center;font:500 10px var(--mono);color:var(--v);letter-spacing:.1em}
 .rec i{width:7px;height:7px;border-radius:50%;background:var(--v);animation:blink 1s infinite}
+#liveMap{position:absolute;inset:0;background:#081014}
+#liveMap .leaflet-tile-pane{filter:saturate(.75) brightness(.82) contrast(1.08)}
+#liveMap .leaflet-control-container{position:relative;z-index:6}
+#liveMap .leaflet-control-attribution{background:#000a;color:#9fb0bd;font:500 9px var(--mono);max-width:70%}
+#liveMap .leaflet-control-attribution a{color:#3fe0c5}
+.me-dot{width:16px;height:16px;border-radius:50%;background:#7ea6ff;border:3px solid #fff;box-shadow:0 0 0 6px #7ea6ff44,0 0 14px #7ea6ff}
+.st-dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mono);color:#06080b;background:#4a5b66;border:2px solid #06080b;box-shadow:0 0 0 2px #ffffff55}
+.st-dot.done{background:#3fe0c5}.st-dot.cur{background:#ffb547;box-shadow:0 0 0 4px #ffb54766,0 0 18px #ffb547}
 .zoomable{touch-action:none;cursor:zoom-in}
 .zoomable.zoomed{cursor:grab}
 .zoomable img{transition:transform .35s}
@@ -199,6 +208,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
   <section class="hero" id="hero" aria-live="polite">
    <div class="hero-layer on" id="layerMap"></div>
+   <div class="hero-layer" id="layerLive"><div id="liveMap"></div></div>
    <div class="hero-layer" id="layerImg"><img id="heroImg" alt=""></div>
    <div class="hero-layer" id="layerSaal"></div>
    <div class="fx-grain"></div><div class="fx-scan"></div><div class="fx-vig"></div>
@@ -238,7 +248,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
    <div class="credits">
     Marienplatz am 9.11.1923: Bundesarchiv, Bild 119-1486, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/" target="_blank" rel="noopener">CC BY-SA 3.0 DE</a>. Für das Spiel gespiegelt (Funkbild). <br>
     Marienplatz mit Mariensäule, 9.11.1923, und Plakat der DAP, Februar 1920: aus dem Originalprojekt, Nachweis dort übernehmen.<br>
-    Saal-Rekonstruktion und Karte: eigene Darstellung.<br><br>
+    Luftbild: Datenquelle Bayerische Vermessungsverwaltung, www.geodaten.bayern.de, CC BY 4.0.<br>Saal-Rekonstruktion und Routengrafik: eigene Darstellung.<br><br>
     Historisch belegt: der Putschversuch am 8./9. November 1923, Route und Schusswechsel an der Feldherrnhalle, die vier getöteten Landespolizisten, die Viscardigasse. Erfunden: CHRONOS, Mara, Vogl und die Filmrollen.
    </div>
   </div>
@@ -247,6 +257,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
  </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const IMG = __IMG__;
 const STORY = __STORY__;
@@ -323,7 +334,7 @@ function setClock(){ const st=STORY.stations[S.st]; if(S.jumped){ $('clock').fir
 /* ---------- hero ---------- */
 const STP=STORY.stations.map(s=>[s.lat,s.lon]);
 const ROUTE=[[48.13505,11.58185],[48.13575,11.57975],[48.13695,11.57695],[48.1373,11.57545],[48.1393,11.5753],[48.1393,11.57765],[48.14045,11.5777],[48.14135,11.57735]];
-const BOX={lat0:48.1342,lat1:48.1422,lon0:11.5712,lon1:11.5835};
+const BOX={lat0:48.1340,lat1:48.14256,lon0:11.5730,lon1:11.5824};
 function P([la,lo]){ const x=(lo-BOX.lon0)/(BOX.lon1-BOX.lon0)*440, y=(BOX.lat1-la)/(BOX.lat1-BOX.lat0)*600; return [x.toFixed(1),y.toFixed(1)]; }
 function mapSVG(cur,focus){
  const pts=ROUTE.map(P).map(p=>p.join(',')).join(' ');
@@ -336,9 +347,9 @@ function mapSVG(cur,focus){
  const fp=(focus||[cur]).map(i=>P(STP[i]).map(Number)); const mx=fp.reduce((a,p)=>a+p[0],0)/fp.length, my=fp.reduce((a,p)=>a+p[1],0)/fp.length;
  const vb=`${(mx-200).toFixed(0)} ${(my-170).toFixed(0)} 400 340`;
  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice"><defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#12202a" stroke-width="1"/></pattern><radialGradient id="rg"><stop offset="0" stop-color="#3fe0c5" stop-opacity=".22"/><stop offset="1" stop-color="#3fe0c5" stop-opacity="0"/></radialGradient></defs>
- <rect x="-600" y="-600" width="1640" height="1800" fill="#081014"/><rect x="-600" y="-600" width="1640" height="1800" fill="url(#g)"/>
+ <rect x="-600" y="-600" width="1640" height="1800" fill="#081014"/><image href="sat/overview.jpg" x="0" y="0" width="440" height="600" preserveAspectRatio="none" opacity=".62" style="filter:saturate(.6) brightness(.85)"/><rect x="-600" y="-600" width="1640" height="1800" fill="url(#g)" opacity=".45"/>
  <circle cx="${cx}" cy="${cy}" r="170" fill="url(#rg)"/>
- <g fill="none" stroke="#1b2c36" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${st}</g>
+ <g fill="none" stroke="#1b2c36" stroke-opacity=".35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${st}</g>
  <g transform="translate(${fx},${fy})"><rect x="-9" y="-16" width="7" height="22" rx="3" fill="#22333d"/><rect x="2" y="-16" width="7" height="22" rx="3" fill="#22333d"/><text x="14" y="0" fill="#4d6170" font-family="JetBrains Mono,monospace" font-size="10">FRAUENKIRCHE</text></g>
  <polyline points="${pts}" fill="none" stroke="#2a4a55" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
  <polyline points="${done}" fill="none" stroke="#3fe0c5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -364,10 +375,10 @@ function saalSVG(){
  <text x="16" y="70" fill="#3fe0c5" font-family="JetBrains Mono,monospace" font-size="10" opacity=".8">REKONSTRUKTION · BÜRGERBRÄUKELLER · 8.11.1923 · 20:30</text>
  <g id="saalMark"></g></svg>`;
 }
-function heroMap(){ $('layerMap').innerHTML=mapSVG(S.st); showLayer('layerMap'); $('heroCap').textContent=''; }
+function heroMap(){ if(LIVE){ showLive([S.st]); $('heroCap').textContent=''; return; } $('layerMap').innerHTML=mapSVG(S.st); showLayer('layerMap'); $('heroCap').textContent=''; }
 function heroImg(k,cap,kb=true){ const i=$('heroImg'); i.src=IMG[k]; i.className=kb?'kb':''; i.style.transform=''; showLayer('layerImg'); $('heroCap').textContent=cap||''; }
 function heroSaal(){ $('layerSaal').innerHTML=saalSVG(); showLayer('layerSaal'); $('heroCap').textContent=''; }
-function showLayer(id){ ['layerMap','layerImg','layerSaal'].forEach(l=>$(l).classList.toggle('on',l===id)); }
+function showLayer(id){ ['layerMap','layerImg','layerSaal','layerLive'].forEach(l=>$(l).classList.toggle('on',l===id)); }
 function stationHero(){ const st=STORY.stations[S.st]; $('tagNo').textContent=`Station ${st.no}/6`; $('tagPlace').textContent=st.place; $('title').textContent=st.title; if(st.hero==='saal') heroSaal(); else if(st.hero.startsWith('img:')) heroImg(st.hero.slice(4),'Archiv · Marienplatz, 9. November 1923'); else heroMap(); setClock(); }
 
 /* ---------- flow ---------- */
@@ -467,6 +478,33 @@ function enableZoom(){ const L=$('layerImg'), img=$('heroImg'); L.classList.add(
  img.style.objectFit='contain'; zoomState=true; }
 function disableZoom(){ const L=$('layerImg'), img=$('heroImg'); L.classList.remove('zoomable','zoomed'); L.onpointerdown=L.onpointermove=L.onpointerup=null; img.style.transform=''; img.style.objectFit=''; const h=$('zh'); if(h) h.remove(); }
 
+/* ---------- live map (GitHub Pages) ---------- */
+let LIVE=false, LMAP=null, MAPCFG=null, MEMK=null, STMK=[], ROUTEL=null, ME=null;
+function wmsTest(c){ const q=new URLSearchParams({SERVICE:'WMS',VERSION:'1.1.1',REQUEST:'GetMap',LAYERS:c.layer,STYLES:'',SRS:'EPSG:4326',BBOX:'11.5750,48.1370,11.5760,48.1376',WIDTH:'64',HEIGHT:'64',FORMAT:'image/jpeg'}); return c.url+'?'+q; }
+async function initLive(){
+ try{
+  if(!window.L) return; const r=await fetch('map.json',{cache:'no-store'}); if(!r.ok) return; MAPCFG=await r.json();
+  if(!MAPCFG.layer || !(MAPCFG.srs||[]).some(x=>/3857|900913/.test(x))) return;
+  const ok=await new Promise(res=>{ const t=new Image(); t.onload=()=>res(t.width>0); t.onerror=()=>res(false); setTimeout(()=>res(false),7000); t.src=wmsTest(MAPCFG); });
+  if(!ok) return;
+  LMAP=L.map('liveMap',{zoomControl:false,attributionControl:true,preferCanvas:true}).setView([48.1373,11.5770],16);
+  L.tileLayer.wms(MAPCFG.url,{layers:MAPCFG.layer,format:'image/jpeg',version:'1.1.1',maxZoom:20,tileSize:512,zoomOffset:0,attribution:esc(MAPCFG.attribution)}).addTo(LMAP);
+  LMAP.attributionControl.setPrefix(false);
+  ROUTEL=L.polyline(ROUTE,{color:'#3fe0c5',weight:4,opacity:.9,dashArray:'2 8',lineCap:'round'}).addTo(LMAP);
+  STMK=STP.map((p,i)=>L.marker(p,{icon:L.divIcon({className:'',html:`<div class="st-dot">${i+1}</div>`,iconSize:[26,26]})}).addTo(LMAP));
+  LIVE=true; if(!$('intro').hidden) return; if(dock.querySelector('.walk')) showLive([S.st,S.st+1],S.st+1); else if(STORY.stations[S.st].hero==='map') showLive([S.st]);
+ }catch(e){ LIVE=false; }
+}
+function showLive(focus,target){
+ showLayer('layerLive'); setTimeout(()=>{ try{ LMAP.invalidateSize();
+  const cur=target!=null?target:S.st;
+  STMK.forEach((m,i)=>{ const d=m.getElement()&&m.getElement().firstElementChild; if(d) d.className='st-dot'+(i<cur?' done':'')+(i===cur?' cur':''); });
+  const pts=focus.map(i=>STP[i]); if(ME) pts.push(ME);
+  if(pts.length>1) LMAP.fitBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:18}); else LMAP.setView(pts[0],18);
+ }catch(e){} },60);
+}
+function setMe(lat,lon,acc){ ME=[lat,lon]; if(!LMAP) return; if(!MEMK){ MEMK=L.marker(ME,{icon:L.divIcon({className:'',html:'<div class="me-dot"></div>',iconSize:[16,16]}),zIndexOffset:1000}).addTo(LMAP); } else MEMK.setLatLng(ME); }
+
 /* ---------- walking & arrival ---------- */
 let gpsWatch=null;
 function walkCard(){
@@ -475,7 +513,7 @@ function walkCard(){
  if(S.st>=STORY.stations.length-1){ return; }
  const nx=STORY.stations[S.st+1];
  stopBed();
- $('layerMap').innerHTML=mapSVG(S.st+1,[S.st,S.st+1]); showLayer('layerMap'); $('heroCap').textContent='Nächstes Ziel markiert';
+ if(LIVE) showLive([S.st,S.st+1],S.st+1); else { $('layerMap').innerHTML=mapSVG(S.st+1,[S.st,S.st+1]); showLayer('layerMap'); } $('heroCap').textContent='Nächstes Ziel markiert';
  $('tagNo').textContent=`Unterwegs zu ${nx.no}/6`; $('tagPlace').textContent=nx.place; $('title').textContent=nx.title;
  dock.innerHTML=''; const w=el('div','walk',`<div class="arrow">${nx.no}</div><div><h3>${esc(nx.place)}</h3><p>${esc(st.walk)}</p><small id="dist">${PREF.gps?'Standort wird gesucht …':'Zwischen den Stationen spricht niemand. Schau dich um.'}</small></div>`);
  const b=el('button','btn','Ich bin da <span aria-hidden="true">▸</span>'); b.onclick=arrive; dock.append(w,b); setTimeout(scrollFeed,50);
@@ -484,7 +522,7 @@ function walkCard(){
 }
 function arrive(){ if(running) return; if(S.st>=STORY.stations.length-1) return; S.st++; S.step=0; S.stack=[]; save(); cue('ok'); feed.append(el('div','msg sys',`<p>/// Station ${S.st+1} · ${STORY.stations[S.st].place} ///</p>`)); stationHero(); startBed(STORY.stations[S.st].id==='s4'?'crowd':'street'); run(); }
 function dist(a,b){ const R=6371e3, t=x=>x*Math.PI/180; const d1=t(b[0]-a[0]), d2=t(b[1]-a[1]); const h=Math.sin(d1/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(d2/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
-function startGps(){ if(!('geolocation' in navigator)||gpsWatch!==null) return; gpsWatch=navigator.geolocation.watchPosition(p=>{ const nx=STORY.stations[S.st+1]; if(!nx) return; const d=dist([p.coords.latitude,p.coords.longitude],[nx.lat,nx.lon]); const e=$('dist'); if(e) e.textContent=`Noch ${Math.round(d)} m bis zum Ziel`; if(d<35 && p.coords.accuracy<60 && !running && dock.querySelector('.walk')) arrive(); },()=>{ const e=$('dist'); if(e) e.textContent='Kein Standort. Tippe auf „Ich bin da“.'; },{enableHighAccuracy:true,maximumAge:5000}); }
+function startGps(){ if(!('geolocation' in navigator)||gpsWatch!==null) return; gpsWatch=navigator.geolocation.watchPosition(p=>{ setMe(p.coords.latitude,p.coords.longitude,p.coords.accuracy); const nx=STORY.stations[S.st+1]; if(!nx) return; const d=dist([p.coords.latitude,p.coords.longitude],[nx.lat,nx.lon]); const e=$('dist'); if(e) e.textContent=`Noch ${Math.round(d)} m bis zum Ziel`; if(d<45 && p.coords.accuracy<60 && !running && dock.querySelector('.walk')) arrive(); },()=>{ const e=$('dist'); if(e) e.textContent='Kein Standort. Tippe auf „Ich bin da“.'; },{enableHighAccuracy:true,maximumAge:5000}); }
 function stopGps(){ if(gpsWatch!==null){ navigator.geolocation.clearWatch(gpsWatch); gpsWatch=null; } }
 
 /* ---------- ending ---------- */
@@ -510,10 +548,10 @@ $('simArrive').onclick=()=>{ if(dock.querySelector('.walk')) arrive(); else $('s
 function restart(){ store.set('opfilm',null); location.reload(); }
 $('restartBtn').onclick=restart;
 document.querySelector('.intro').style.setProperty('--introimg',`url(${IMG.mp_hero})`);
-$('startBtn').onclick=()=>{ ac(); unlockVoice(); $('intro').hidden=true; Object.assign(S,{st:0,step:0,stab:50,cs:'Agent',flags:{},log:[],jumped:false,done:false,stack:[]}); setStab(0); feed.innerHTML=''; stationHero(); startBed('street'); run(); };
+$('startBtn').onclick=()=>{ ac(); unlockVoice(); if(LIVE && 'geolocation' in navigator){ PREF.gps=true; $('swGps').setAttribute('aria-checked',true); startGps(); } $('intro').hidden=true; Object.assign(S,{st:0,step:0,stab:50,cs:'Agent',flags:{},log:[],jumped:false,done:false,stack:[]}); setStab(0); feed.innerHTML=''; stationHero(); startBed('street'); run(); };
 const saved=store.get('opfilm');
 if(saved&&saved.S&&!saved.S.done&&(saved.S.st>0||saved.S.step>0)){ $('resumeBtn').hidden=false; $('resumeBtn').onclick=()=>{ Object.assign(PREF,saved.PREF||{}); const s=saved.S; ac(); unlockVoice(); $('intro').hidden=true; Object.assign(S,s); S.stack=[]; S.step=0; setStab(0); feed.innerHTML=''; feed.append(el('div','msg sys',`<p>/// Fortsetzung · Station ${S.st+1} ///</p>`)); stationHero(); run(); }; }
-setStab(0); stationHero();
+setStab(0); stationHero(); initLive();
 </script>
 </body>
 </html>
