@@ -1,0 +1,366 @@
+{
+ "voices": {
+  "K": {
+   "design": "Eine Frau um 45, ruhige, präzise, leicht rauchige Stimme, spricht wie eine Fluglotsin, minimal trocken ironisch. Deutsch.",
+   "ref_text": "Hier spricht Kontrolle. Bitte bestätigen Sie den Empfang. Wir haben nicht viel Zeit, also hören Sie genau zu."
+  },
+  "M": {
+   "design": "Eine junge Frau um 20, schnell, wach, leicht außer Atem, warme Stimme mit leichter bayerischer Färbung. Deutsch.",
+   "ref_text": "Hey, ich bin es, Mara. Komm schnell, wir müssen weiter, bevor er uns sieht. Ich erklär dir alles unterwegs."
+  },
+  "V": {
+   "design": "Ein Mann um 50, tiefe, weiche Stimme, sehr höflich und langsam, unterschwellig gefährlich. Deutsch.",
+   "ref_text": "Guten Tag. Ich glaube, Sie haben etwas, das mir gehört. Lassen Sie uns das in aller Ruhe besprechen."
+  },
+  "A": {
+   "design": "Eine neutrale, klare Stimme, sachlich wie eine Museumsdurchsage, etwas langsamer. Deutsch.",
+   "ref_text": "Archiv. Der folgende Eintrag beschreibt die Ereignisse des neunten November neunzehnhundertdreiundzwanzig in München."
+  },
+  "P": {
+   "design": "Ein Mann um 35, knapp, angespannt, spricht laut im Freien. Deutsch.",
+   "ref_text": "Halt! Hier ist abgesperrt. Treten Sie zurück an die Wand und bleiben Sie, wo Sie sind!"
+  }
+ },
+ "lines": [
+  {
+   "id": "s1_01_K",
+   "speaker": "K",
+   "text": "Agent, hier Kontrolle. Hören Sie mich? Gut. Das Rauschen ist normal, das gehört zum Zeitkanal."
+  },
+  {
+   "id": "s1_02_K",
+   "speaker": "K",
+   "text": "Sie stehen am Isartor, gebaut 1337. In wenigen Minuten schicken wir Sie in den 9. November 1923. Dort ist es kurz nach zwölf Uhr mittags."
+  },
+  {
+   "id": "s1_03_K",
+   "speaker": "K",
+   "text": "Verstanden, Agent. Zum Fall. Konrad Vogl war bis letzte Woche einer von uns. Codename Retuscheur. Gestern Nacht ist er unerlaubt in den Bürgerbräukeller gesprungen."
+  },
+  {
+   "id": "s1_04_A",
+   "speaker": "A",
+   "text": "Archiv. 8. November 1923, Bürgerbräukeller. Adolf Hitler stürmt mit Bewaffneten eine Versammlung, schießt in die Decke und erklärt die bayerische Regierung für abgesetzt. In der Nacht widerrufen Kahr, Lossow und Seißer ihre erpresste Zusage. Am 9. November stoppt die Landespolizei den Putschzug an der Feldherrnhalle."
+  },
+  {
+   "id": "s1_05_K",
+   "speaker": "K",
+   "text": "Genau das will Vogl verhindern. Er hat eine Filmrolle mit retuschierten Fotos. Darauf sieht es aus, als hätten die Polizeichefs dem Putsch freiwillig zugestimmt."
+  },
+  {
+   "id": "s1_06_K",
+   "speaker": "K",
+   "text": "Landet diese Rolle beim Polizeikommando in der Residenz, bekommen die Männer an der Feldherrnhalle den Befehl, beiseitezutreten. Dann scheitert der Putsch nicht. Dann gibt es eine andere Geschichte."
+  },
+  {
+   "id": "s1_07_K",
+   "speaker": "K",
+   "text": "Ihr Auftrag: die falsche Rolle abfangen und gegen die echte tauschen. Wir ändern die Geschichte nicht, Agent. Wir verhindern, dass jemand sie ändert."
+  },
+  {
+   "id": "s1_08_K",
+   "speaker": "K",
+   "text": "Rückwärts. Eine Uhr, die rückwärts läuft. Einen besseren Zeitanker gibt es nicht. Festhalten, Agent."
+  },
+  {
+   "id": "s1_09_K",
+   "speaker": "K",
+   "text": "Schauen Sie länger hin. Achten Sie auf den großen Zeiger."
+  },
+  {
+   "id": "s1_10_M",
+   "speaker": "M",
+   "text": "Agent? Hier Lindner. Ich hör dich. Willkommen in 1923. Keine Sorge, für die Leute hier siehst du ganz normal aus."
+  },
+  {
+   "id": "s1_11_M",
+   "speaker": "M",
+   "text": "Ich bin seit drei Wochen hier, als Lehrling im Fotoatelier Brandl. Gestern Nacht war ich im Saal. Ich hab selbst fotografiert. Meine Rolle zeigt, was wirklich war."
+  },
+  {
+   "id": "s1_12_M",
+   "speaker": "M",
+   "text": "Hörst du die Trommeln? Der Zug ist schon an der Ludwigsbrücke. Uns bleibt bis Viertel vor eins. Komm ins Tal."
+  },
+  {
+   "id": "s2_01_K",
+   "speaker": "K",
+   "text": "Agent, Funkpeilung. Vogls Kurier ist direkt vor Ihnen im Tal. Grauer Mantel, Melone, Aktentasche. Kopfhörer auf, bitte."
+  },
+  {
+   "id": "s2_02_M",
+   "speaker": "M",
+   "text": "Hab ihn. Ich bin direkt hinter ihm."
+  },
+  {
+   "id": "s2_03_M",
+   "speaker": "M",
+   "text": "Andere Seite! Egal, jetzt sehe ich ihn."
+  },
+  {
+   "id": "s2_04_M",
+   "speaker": "M",
+   "text": "Hoppla, Verzeihung, mein Herr! Ganz meine Schuld."
+  },
+  {
+   "id": "s2_05_M",
+   "speaker": "M",
+   "text": "Agent, ich hab einen Abzug aus seiner Tasche gezogen. Ich schick ihn dir aufs Chronoskop."
+  },
+  {
+   "id": "s2_06_K",
+   "speaker": "K",
+   "text": "1920. Fast vier Jahre alt. Vogl mischt alte Bilder unter neue Beschriftungen. Damit haben wir den Beweis: Die ganze Rolle ist gefälscht."
+  },
+  {
+   "id": "s2_07_K",
+   "speaker": "K",
+   "text": "Nicht ganz. Zoomen Sie auf die kleine Zeile unter der Überschrift."
+  },
+  {
+   "id": "s2_08_A",
+   "speaker": "A",
+   "text": "Archiv. Das Plakat ist echt. Es lädt zu einer Versammlung am 24. Februar 1920 ins Hofbräuhaus ein, gleich um die Ecke am Platzl. Ein echtes Bild in falschem Zusammenhang ist die älteste Fälschung der Welt."
+  },
+  {
+   "id": "s2_09_M",
+   "speaker": "M",
+   "text": "Er läuft Richtung Marienplatz. Ich bleib dran, mit Abstand."
+  },
+  {
+   "id": "s2_10_K",
+   "speaker": "K",
+   "text": "Gut. Er führt uns direkt zu Vogls Übergabe."
+  },
+  {
+   "id": "s2_11_M",
+   "speaker": "M",
+   "text": "Er reißt sich los! Und er pfeift. Das ist Vogls Signal."
+  },
+  {
+   "id": "s2_12_K",
+   "speaker": "K",
+   "text": "Vogl weiß jetzt, dass wir hier sind. Bewegung, Agent."
+  },
+  {
+   "id": "s3_01_M",
+   "speaker": "M",
+   "text": "Hier, im Schatten vom Rathausturm. Kurz durchatmen. Ich zeig dir, was gestern war."
+  },
+  {
+   "id": "s3_02_M",
+   "speaker": "M",
+   "text": "Kahr liest vom Blatt ab. Dann geht hinten die Tür auf. Stahlhelme. Ein Maschinengewehr im Eingang. Hitler steigt auf einen Stuhl und schießt in die Decke."
+  },
+  {
+   "id": "s3_03_M",
+   "speaker": "M",
+   "text": "Sie holen Kahr, Lossow und Seißer in ein Nebenzimmer. Als sie zurückkommen, schütteln sie ihm die Hand. Ich hab ihre Gesichter fotografiert. So schaut keiner, der das freiwillig macht."
+  },
+  {
+   "id": "s3_04_M",
+   "speaker": "M",
+   "text": "Und Vogl stand ganz vorn, am Ende vom Mittelgang, und hat dieselbe Szene fotografiert. Danach hat er retuschiert. Aus Angst wurde Lachen."
+  },
+  {
+   "id": "s3_05_K",
+   "speaker": "K",
+   "text": "Position markiert. Damit können wir jedes seiner Bilder dem Saal zuordnen. Sauber."
+  },
+  {
+   "id": "s3_06_K",
+   "speaker": "K",
+   "text": "Folgen Sie dem Gang zwischen den Tischreihen bis nach vorne zur Bühne."
+  },
+  {
+   "id": "s3_07_M",
+   "speaker": "M",
+   "text": "Vogls Pfiff. Er hat Leute hier am Rathaus. Wir müssen weg."
+  },
+  {
+   "id": "s3_08_M",
+   "speaker": "M",
+   "text": "Gut. Im Bogen verlieren sie uns."
+  },
+  {
+   "id": "s3_09_M",
+   "speaker": "M",
+   "text": "Mutig. In der Menge sind wir unsichtbar. Hoffentlich."
+  },
+  {
+   "id": "s4_01_A",
+   "speaker": "A",
+   "text": "Archiv. Am Vormittag des 9. November besetzen Putschisten den Marienplatz. Auf Lastwagen stehen Bewaffnete, Redner sprechen zur Menge."
+  },
+  {
+   "id": "s4_02_M",
+   "speaker": "M",
+   "text": "Meine Rolle ist hier. Ich hab sie heute früh an der Säule versteckt, in einer Kassette mit Symbolschloss. Kontrolle hat den Code."
+  },
+  {
+   "id": "s4_03_K",
+   "speaker": "K",
+   "text": "Der Code lautet: Pest. Krieg. Hunger. Unglaube. Die Säule sagt Ihnen, welche Bestie wofür steht. Schauen Sie auf die vier gepanzerten Engel am Sockel."
+  },
+  {
+   "id": "s4_04_M",
+   "speaker": "M",
+   "text": "Klick. Offen. Da ist sie, meine Rolle. Ich geb sie dir."
+  },
+  {
+   "id": "s4_05_M",
+   "speaker": "M",
+   "text": "Das Schloss sperrt. Schau dir die Tiere noch mal an."
+  },
+  {
+   "id": "s4_06_K",
+   "speaker": "K",
+   "text": "Agent, Planänderung. Mara soll nicht zur Residenz. Treffpunkt ist die Frauenkirche. Ich schicke Ihnen ein aktuelles Foto vom Platz zur Orientierung."
+  },
+  {
+   "id": "s4_07_M",
+   "speaker": "M",
+   "text": "Moment. Irgendwas stimmt nicht. Schau dir das Foto an. Und dann den echten Platz."
+  },
+  {
+   "id": "s4_08_M",
+   "speaker": "M",
+   "text": "Gespiegelt! Das war nicht Kontrolle. Das war Vogl. Er ist in unserem Funk."
+  },
+  {
+   "id": "s4_09_M",
+   "speaker": "M",
+   "text": "Nein, schau doch! Die Kirche steht links. Das Bild ist gespiegelt. Das war Vogl in unserem Funk."
+  },
+  {
+   "id": "s4_10_K",
+   "speaker": "K",
+   "text": "Agent, hier die echte Kontrolle. Ich hatte Sie drei Minuten verloren. Ab sofort sage ich vor jedem Befehl ein Codewort. Das Codewort ist Isartor."
+  },
+  {
+   "id": "s4_11_M",
+   "speaker": "M",
+   "text": "Er weiß, dass wir die Rolle haben. Weinstraße, dann rechts in die Perusastraße. Zur Residenz."
+  },
+  {
+   "id": "s5_01_K",
+   "speaker": "K",
+   "text": "Codewort Isartor. Agent, Vogls Bote steht am Portal der Residenz. Er wartet auf einen Polizeimelder. Die Übergabe kommt gleich."
+  },
+  {
+   "id": "s5_02_M",
+   "speaker": "M",
+   "text": "Siehst du die Löwen am Portal? Die Leute reiben ihnen die Nase, das bringt Glück. Ich geh hin und reib eine. Wenn der Bote zu mir schaut, tauschst du die Dosen."
+  },
+  {
+   "id": "s5_03_M",
+   "speaker": "M",
+   "text": "Getauscht! Die echte Rolle steckt in seiner Tasche. Die Polizei bekommt die Wahrheit."
+  },
+  {
+   "id": "s5_04_M",
+   "speaker": "M",
+   "text": "Er hat fast hingesehen. Ich hab's übernommen. Getauscht, aber das war knapp."
+  },
+  {
+   "id": "s5_05_V",
+   "speaker": "V",
+   "text": "Nicht schlecht, Agent. Wirklich nicht schlecht."
+  },
+  {
+   "id": "s5_06_V",
+   "speaker": "V",
+   "text": "Geschichte ist ein Negativ. Man kann sie neu entwickeln. Gib mir meine Rolle zurück, und Mara kommt heil nach Hause. Wenn ich das Zeitfenster schließe, hat sie keinen Rückweg mehr."
+  },
+  {
+   "id": "s5_07_V",
+   "speaker": "V",
+   "text": "Prinzipien. Hatte ich auch mal. Wir sehen uns, Agent."
+  },
+  {
+   "id": "s5_08_V",
+   "speaker": "V",
+   "text": "Kluge Entscheidung. Und danke. Eine Kopie meiner Bilder ist immer nützlich."
+  },
+  {
+   "id": "s5_09_M",
+   "speaker": "M",
+   "text": "Er hat gelogen! Ich hab meinen Rückweg nie verloren. Und jetzt hat er seine Fälschung wieder."
+  },
+  {
+   "id": "s5_10_K",
+   "speaker": "K",
+   "text": "Zu spät, um ihn zu stoppen. Die echte Rolle ist trotzdem bei der Polizei. Weiter, Agent."
+  },
+  {
+   "id": "s5_11_P",
+   "speaker": "P",
+   "text": "Halt! Hier ist abgesperrt. Woher kommt der Zug?"
+  },
+  {
+   "id": "s5_12_M",
+   "speaker": "M",
+   "text": "Vom Marienplatz, über die Perusastraße. Gleich sind sie hier."
+  },
+  {
+   "id": "s5_13_P",
+   "speaker": "P",
+   "text": "Dann an die Wand mit euch. Und bleibt da."
+  },
+  {
+   "id": "s6_01_A",
+   "speaker": "A",
+   "text": "Archiv. Gegen 12:45 Uhr stoppt eine Kette der Bayerischen Landespolizei den Zug vor der Feldherrnhalle. Es fallen Schüsse. Vier Polizisten sterben, außerdem mehr als ein Dutzend Putschisten und ein unbeteiligter Kellner. Hitler flieht und wird zwei Tage später verhaftet. Der Putsch ist gescheitert."
+  },
+  {
+   "id": "s6_02_K",
+   "speaker": "K",
+   "text": "Zeitlinie hält. Agent, bevor wir Sie rausholen: Drehen Sie sich zur Wand der Residenz."
+  },
+  {
+   "id": "s6_03_M",
+   "speaker": "M",
+   "text": "Die vier haben heute gehalten, was du geschützt hast. Ohne Zeitreise. Ohne zweite Chance."
+  },
+  {
+   "id": "s6_04_K",
+   "speaker": "K",
+   "text": "Das Zeitfenster öffnet sich in der schmalen Gasse hinter der Feldherrnhalle. Viscardigasse. Gehen Sie hin, wenn Sie bereit sind."
+  },
+  {
+   "id": "s6_05_A",
+   "speaker": "A",
+   "text": "Archiv. Nach 1933 wird die Feldherrnhalle zum NS-Ehrenmal mit Wache. Wer vorbeigeht, muss den Hitlergruß zeigen. Viele Münchner nehmen deshalb den Umweg durch die Viscardigasse. Im Volksmund heißt sie bald Drückebergergassl."
+  },
+  {
+   "id": "end_gold_01_M",
+   "speaker": "M",
+   "text": "Ich komm mit. Mein Job hier ist erledigt."
+  },
+  {
+   "id": "end_gold_02_K",
+   "speaker": "K",
+   "text": "Willkommen zurück, Agenten. Zeitlinie stabil. Vogl ist irgendwo da draußen, aber heute haben Sie gewonnen."
+  },
+  {
+   "id": "end_silber_01_M",
+   "speaker": "M",
+   "text": "Geh du vor. Ich bleib noch. Vogl hat Spuren hinterlassen, die muss jemand verwischen."
+  },
+  {
+   "id": "end_silber_02_K",
+   "speaker": "K",
+   "text": "Willkommen zurück, Agent. Wir holen Mara. Versprochen. Das ist Ihre nächste Mission."
+  },
+  {
+   "id": "end_knapp_01_K",
+   "speaker": "K",
+   "text": "Sie sind zurück, Agent. Aber irgendwas stimmt nicht. Gehen Sie mal zum Isartor und schauen Sie auf die Uhr."
+  },
+  {
+   "id": "end_knapp_02_K",
+   "speaker": "K",
+   "text": "Sie läuft vorwärts."
+  }
+ ]
+}

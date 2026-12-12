@@ -1,0 +1,122 @@
+name: Sprachaufnahmen erzeugen
+
+# Startet automatisch, wenn sich Sprechtexte oder Skript aendern,
+# und jederzeit per Hand unter Actions > Sprachaufnahmen erzeugen > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      neue_stimmen:
+        description: "Stimmen neu entwerfen (alte Referenzen verwerfen)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "tts/lines.json"
+      - "tts/generate.py"
+      - ".github/workflows/tts.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tts
+  cancel-in-progress: true
+
+env:
+  PIP_EXTRA_INDEX_URL: https://download.pytorch.org/whl/cpu
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+
+jobs:
+  stimmen:
+    name: 1 Stimmen entwerfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pakete
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+          pip install -q qwen-tts soundfile
+      - name: Modell zwischenspeichern
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-voicedesign-v1
+      - name: Vorhandene Referenzen verwerfen
+        if: ${{ github.event.inputs.neue_stimmen == 'true' }}
+        run: rm -rf audio/_ref
+      - name: Stimmen entwerfen
+        run: python tts/generate.py --design-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: referenzen
+          path: audio/_ref/*.wav
+
+  sprechen:
+    name: 2 Sprechen ${{ matrix.teil }}
+    needs: stimmen
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [s1, s2, s3, s4, s5, s6, end]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pakete
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+          pip install -q qwen-tts soundfile
+      - name: Modell zwischenspeichern
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-base-v1
+      - uses: actions/download-artifact@v4
+        with:
+          name: referenzen
+          path: audio/_ref
+      - name: Zeilen sprechen
+        run: python tts/generate.py --skip-design --only ${{ matrix.teil }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ matrix.teil }}
+          path: audio/*.mp3
+
+  einsammeln:
+    name: 3 Einsammeln und speichern
+    needs: sprechen
+    if: ${{ always() && needs.sprechen.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: _dl
+      - name: Zusammenfuehren
+        run: |
+          mkdir -p audio/_ref
+          find _dl -name '*.mp3' -exec cp {} audio/ \;
+          find _dl/referenzen -name '*.wav' -exec cp {} audio/_ref/ \; || true
+          ls audio | head -100
+          echo "Dateien: $(ls audio/*.mp3 | wc -l)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-komplett
+          path: audio
+      - name: Ins Repo speichern
+        run: |
+          git config user.name "tts-bot"
+          git config user.email "tts-bot@users.noreply.github.com"
+          git add audio
+          git commit -m "Sprachaufnahmen aktualisiert" || echo "Nichts Neues"
+          git push

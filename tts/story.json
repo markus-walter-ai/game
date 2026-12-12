@@ -1,0 +1,818 @@
+{
+ "title": "Operation Filmrolle",
+ "stations": [
+  {
+   "id": "s1",
+   "no": 1,
+   "place": "Isartor",
+   "title": "Zeitsprung",
+   "time": "12:02",
+   "where": "Isartor, Stadtseite zum Tal",
+   "lat": 48.13505,
+   "lon": 11.58185,
+   "hero": "map",
+   "steps": [
+    {
+     "t": "say",
+     "s": "FX",
+     "x": "Funkrauschen. Ein Signal rastet ein.",
+     "cue": "static"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Agent, hier Kontrolle. Hören Sie mich? Gut. Das Rauschen ist normal, das gehört zum Zeitkanal.",
+     "id": "s1_01_K"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Sie stehen am Isartor, gebaut 1337. In wenigen Minuten schicken wir Sie in den 9. November 1923. Dort ist es kurz nach zwölf Uhr mittags.",
+     "id": "s1_02_K"
+    },
+    {
+     "t": "callsign",
+     "q": "Wählen Sie Ihren Rufnamen.",
+     "o": [
+      "Kranich",
+      "Fuchs",
+      "Dohle"
+     ]
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Verstanden, {cs}. Zum Fall. Konrad Vogl war bis letzte Woche einer von uns. Codename Retuscheur. Gestern Nacht ist er unerlaubt in den Bürgerbräukeller gesprungen.",
+     "id": "s1_03_K"
+    },
+    {
+     "t": "say",
+     "s": "A",
+     "x": "Archiv. 8. November 1923, Bürgerbräukeller. Adolf Hitler stürmt mit Bewaffneten eine Versammlung, schießt in die Decke und erklärt die bayerische Regierung für abgesetzt. In der Nacht widerrufen Kahr, Lossow und Seißer ihre erpresste Zusage. Am 9. November stoppt die Landespolizei den Putschzug an der Feldherrnhalle.",
+     "id": "s1_04_A"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Genau das will Vogl verhindern. Er hat eine Filmrolle mit retuschierten Fotos. Darauf sieht es aus, als hätten die Polizeichefs dem Putsch freiwillig zugestimmt.",
+     "id": "s1_05_K"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Landet diese Rolle beim Polizeikommando in der Residenz, bekommen die Männer an der Feldherrnhalle den Befehl, beiseitezutreten. Dann scheitert der Putsch nicht. Dann gibt es eine andere Geschichte.",
+     "id": "s1_06_K"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Ihr Auftrag: die falsche Rolle abfangen und gegen die echte tauschen. Wir ändern die Geschichte nicht, {cs}. Wir verhindern, dass jemand sie ändert.",
+     "id": "s1_07_K"
+    },
+    {
+     "t": "task",
+     "kind": "quiz",
+     "label": "Zeitanker",
+     "q": "Gehen Sie auf die Stadtseite des Tors und schauen Sie auf die Turmuhr. Was ist an ihr anders?",
+     "o": [
+      {
+       "x": "Sie läuft rückwärts",
+       "ok": true
+      },
+      {
+       "x": "Sie hat keine Zeiger"
+      },
+      {
+       "x": "Sie steht still"
+      }
+     ],
+     "stab": 5,
+     "fail": -5,
+     "ok": [
+      {
+       "t": "say",
+       "s": "K",
+       "x": "Rückwärts. Eine Uhr, die rückwärts läuft. Einen besseren Zeitanker gibt es nicht. Festhalten, {cs}.",
+       "id": "s1_08_K"
+      }
+     ],
+     "no": [
+      {
+       "t": "say",
+       "s": "K",
+       "x": "Schauen Sie länger hin. Achten Sie auf den großen Zeiger.",
+       "id": "s1_09_K"
+      }
+     ]
+    },
+    {
+     "t": "jump"
+    },
+    {
+     "t": "say",
+     "s": "FX",
+     "x": "Pferdehufe auf Pflaster. Eine Straßenbahnglocke. Fern: Trommeln.",
+     "cue": "street"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "{cs}? Hier Lindner. Ich hör dich. Willkommen in 1923. Keine Sorge, für die Leute hier siehst du ganz normal aus.",
+     "id": "s1_10_M"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Ich bin seit drei Wochen hier, als Lehrling im Fotoatelier Brandl. Gestern Nacht war ich im Saal. Ich hab selbst fotografiert. Meine Rolle zeigt, was wirklich war.",
+     "id": "s1_11_M"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Hörst du die Trommeln? Der Zug ist schon an der Ludwigsbrücke. Uns bleibt bis Viertel vor eins. Komm ins Tal.",
+     "cue": "drums",
+     "id": "s1_12_M"
+    }
+   ],
+   "walk": "Geht durch das Tor ins Tal. Haltet nach etwa 150 Metern an einer ruhigen Stelle."
+  },
+  {
+   "id": "s2",
+   "no": 2,
+   "place": "Im Tal",
+   "title": "Der Kurier",
+   "time": "12:09",
+   "where": "Tal, auf halber Strecke",
+   "lat": 48.13575,
+   "lon": 11.57975,
+   "hero": "map",
+   "steps": [
+    {
+     "t": "say",
+     "s": "K",
+     "x": "{cs}, Funkpeilung. Vogls Kurier ist direkt vor Ihnen im Tal. Grauer Mantel, Melone, Aktentasche. Kopfhörer auf, bitte.",
+     "id": "s2_01_K"
+    },
+    {
+     "t": "task",
+     "kind": "stereo",
+     "label": "Verfolgung",
+     "q": "Hör genau hin. Auf welcher Seite der Straße laufen die Schritte des Kuriers?",
+     "stab": 5,
+     "fail": -5,
+     "ok": [
+      {
+       "t": "say",
+       "s": "M",
+       "x": "Hab ihn. Ich bin direkt hinter ihm.",
+       "id": "s2_02_M"
+      }
+     ],
+     "no": [
+      {
+       "t": "say",
+       "s": "M",
+       "x": "Andere Seite! Egal, jetzt sehe ich ihn.",
+       "id": "s2_03_M"
+      }
+     ]
+    },
+    {
+     "t": "say",
+     "s": "FX",
+     "x": "Ein Zusammenstoß. Papier rutscht übers Pflaster.",
+     "cue": "crash"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Hoppla, Verzeihung, mein Herr! Ganz meine Schuld.",
+     "id": "s2_04_M"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "{cs}, ich hab einen Abzug aus seiner Tasche gezogen. Ich schick ihn dir aufs Chronoskop.",
+     "id": "s2_05_M"
+    },
+    {
+     "t": "img",
+     "k": "plakat",
+     "cap": "Abgefangener Abzug · Beschriftung: „Saal, gestern Abend“"
+    },
+    {
+     "t": "task",
+     "kind": "zoom",
+     "label": "Bildanalyse",
+     "img": "plakat",
+     "q": "Laut Beschriftung zeigt das Foto den Saal gestern Abend. Zoom rein. Welches Datum steht auf dem Plakat?",
+     "o": [
+      {
+       "x": "24. Februar 1920",
+       "ok": true
+      },
+      {
+       "x": "8. November 1923"
+      },
+      {
+       "x": "9. November 1923"
+      }
+     ],
+     "stab": 10,
+     "fail": -5,
+     "ok": [
+      {
+       "t": "say",
+       "s": "K",
+       "x": "1920. Fast vier Jahre alt. Vogl mischt alte Bilder unter neue Beschriftungen. Damit haben wir den Beweis: Die ganze Rolle ist gefälscht.",
+       "id": "s2_06_K"
+      }
+     ],
+     "no": [
+      {
+       "t": "say",
+       "s": "K",
+       "x": "Nicht ganz. Zoomen Sie auf die kleine Zeile unter der Überschrift.",
+       "id": "s2_07_K"
+      }
+     ]
+    },
+    {
+     "t": "say",
+     "s": "A",
+     "x": "Archiv. Das Plakat ist echt. Es lädt zu einer Versammlung am 24. Februar 1920 ins Hofbräuhaus ein, gleich um die Ecke am Platzl. Ein echtes Bild in falschem Zusammenhang ist die älteste Fälschung der Welt.",
+     "id": "s2_08_A"
+    },
+    {
+     "t": "choice",
+     "q": "Der Kurier tastet nach seiner Tasche. Was soll Mara tun?",
+     "o": [
+      {
+       "x": "Laufen lassen und folgen",
+       "stab": 10,
+       "flag": "follow",
+       "then": [
+        {
+         "t": "say",
+         "s": "M",
+         "x": "Er läuft Richtung Marienplatz. Ich bleib dran, mit Abstand.",
+         "id": "s2_09_M"
+        },
+        {
+         "t": "say",
+         "s": "K",
+         "x": "Gut. Er führt uns direkt zu Vogls Übergabe.",
+         "id": "s2_10_K"
+        }
+       ]
+      },
+      {
+       "x": "Festhalten und ausfragen",
+       "stab": -5,
+       "flag": "grab",
+       "then": [
+        {
+         "t": "say",
+         "s": "M",
+         "x": "Er reißt sich los! Und er pfeift. Das ist Vogls Signal.",
+         "cue": "pfiff",
+         "id": "s2_11_M"
+        },
+        {
+         "t": "say",
+         "s": "K",
+         "x": "Vogl weiß jetzt, dass wir hier sind. Bewegung, {cs}.",
+         "id": "s2_12_K"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "walk": "Geht das Tal entlang bis zum Alten Rathaus. Haltet vor dem Turm."
+  },
+  {
+   "id": "s3",
+   "no": 3,
+   "place": "Altes Rathaus",
+   "title": "Der Saal",
+   "time": "12:16",
+   "where": "Altes Rathaus, Seite zum Tal",
+   "lat": 48.13695,
+   "lon": 11.57695,
+   "hero": "saal",
+   "steps": [
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Hier, im Schatten vom Rathausturm. Kurz durchatmen. Ich zeig dir, was gestern war.",
+     "id": "s3_01_M"
+    },
+    {
+     "t": "say",
+     "s": "FX",
+     "x": "Ein voller Saal. Krüge. Hinten fliegt eine Tür auf. Ein Schuss. Stille.",
+     "cue": "shot"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Kahr liest vom Blatt ab. Dann geht hinten die Tür auf. Stahlhelme. Ein Maschinengewehr im Eingang. Hitler steigt auf einen Stuhl und schießt in die Decke.",
+     "id": "s3_02_M"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Sie holen Kahr, Lossow und Seißer in ein Nebenzimmer. Als sie zurückkommen, schütteln sie ihm die Hand. Ich hab ihre Gesichter fotografiert. So schaut keiner, der das freiwillig macht.",
+     "id": "s3_03_M"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Und Vogl stand ganz vorn, am Ende vom Mittelgang, und hat dieselbe Szene fotografiert. Danach hat er retuschiert. Aus Angst wurde Lachen.",
+     "id": "s3_04_M"
+    },
+    {
+     "t": "task",
+     "kind": "spot",
+     "label": "Rekonstruktion",
+     "q": "Das Chronoskop rekonstruiert den Saal. Wo stand Vogl? Tippe auf das Ende des Mittelgangs.",
+     "stab": 5,
+     "fail": 0,
+     "ok": [
+      {
+       "t": "say",
+       "s": "K",
+       "x": "Position markiert. Damit können wir jedes seiner Bilder dem Saal zuordnen. Sauber.",
+       "id": "s3_05_K"
+      }
+     ],
+     "no": [
+      {
+       "t": "say",
+       "s": "K",
+       "x": "Folgen Sie dem Gang zwischen den Tischreihen bis nach vorne zur Bühne.",
+       "id": "s3_06_K"
+      }
+     ]
+    },
+    {
+     "t": "say",
+     "s": "FX",
+     "x": "Ein Pfiff, ganz nah. Schritte.",
+     "cue": "pfiff"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Vogls Pfiff. Er hat Leute hier am Rathaus. Wir müssen weg.",
+     "id": "s3_07_M"
+    },
+    {
+     "t": "choice",
+     "q": "Welcher Weg?",
+     "o": [
+      {
+       "x": "Durch den Bogen unter dem Turm",
+       "stab": 5,
+       "then": [
+        {
+         "t": "say",
+         "s": "M",
+         "x": "Gut. Im Bogen verlieren sie uns.",
+         "id": "s3_08_M"
+        }
+       ]
+      },
+      {
+       "x": "Mitten durch die Menge",
+       "stab": 0,
+       "then": [
+        {
+         "t": "say",
+         "s": "M",
+         "x": "Mutig. In der Menge sind wir unsichtbar. Hoffentlich.",
+         "id": "s3_09_M"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "walk": "Geht auf den Marienplatz bis zur Mariensäule in der Mitte."
+  },
+  {
+   "id": "s4",
+   "no": 4,
+   "place": "Marienplatz",
+   "title": "Der Code der Säule",
+   "time": "12:24",
+   "where": "Mariensäule, Blick zum Neuen Rathaus",
+   "lat": 48.1373,
+   "lon": 11.57545,
+   "hero": "img:mp_hero",
+   "steps": [
+    {
+     "t": "say",
+     "s": "A",
+     "x": "Archiv. Am Vormittag des 9. November besetzen Putschisten den Marienplatz. Auf Lastwagen stehen Bewaffnete, Redner sprechen zur Menge.",
+     "cue": "crowd",
+     "id": "s4_01_A"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Meine Rolle ist hier. Ich hab sie heute früh an der Säule versteckt, in einer Kassette mit Symbolschloss. Kontrolle hat den Code.",
+     "id": "s4_02_M"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Der Code lautet: Pest. Krieg. Hunger. Unglaube. Die Säule sagt Ihnen, welche Bestie wofür steht. Schauen Sie auf die vier gepanzerten Engel am Sockel.",
+     "id": "s4_03_K"
+    },
+    {
+     "t": "task",
+     "kind": "code",
+     "label": "Symbolschloss",
+     "q": "Tippe die Bestien in der Reihenfolge: Pest, Krieg, Hunger, Unglaube.",
+     "pad": [
+      "Löwe",
+      "Drache",
+      "Schlange",
+      "Basilisk"
+     ],
+     "answer": [
+      "Basilisk",
+      "Löwe",
+      "Drache",
+      "Schlange"
+     ],
+     "hint": "Der Basilisk tötet mit dem Blick, wie eine Seuche. Der Löwe ist die Bestie des Kampfes. Der Drache frisst alles. Die Schlange verführt.",
+     "stab": 10,
+     "fail": -5,
+     "ok": [
+      {
+       "t": "say",
+       "s": "M",
+       "x": "Klick. Offen. Da ist sie, meine Rolle. Ich geb sie dir.",
+       "id": "s4_04_M"
+      }
+     ],
+     "no": [
+      {
+       "t": "say",
+       "s": "M",
+       "x": "Das Schloss sperrt. Schau dir die Tiere noch mal an.",
+       "id": "s4_05_M"
+      }
+     ]
+    },
+    {
+     "t": "say",
+     "s": "FX",
+     "x": "Funkrauschen. Eine vertraute Stimme.",
+     "cue": "static"
+    },
+    {
+     "t": "say",
+     "s": "K2",
+     "x": "{cs}, Planänderung. Mara soll nicht zur Residenz. Treffpunkt ist die Frauenkirche. Ich schicke Ihnen ein aktuelles Foto vom Platz zur Orientierung.",
+     "id": "s4_06_K"
+    },
+    {
+     "t": "img",
+     "k": "mp_fake",
+     "cap": "Funkbild von „Kontrolle“ · Marienplatz, heute 12:20 Uhr"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Moment. Irgendwas stimmt nicht. Schau dir das Foto an. Und dann den echten Platz.",
+     "id": "s4_07_M"
+    },
+    {
+     "t": "task",
+     "kind": "mirror",
+     "label": "Gegencheck",
+     "q": "Stell dich an die Säule, Blick zum Rathausturm. Wo stehen die zwei Türme der Frauenkirche? Passt das Funkbild?",
+     "o": [
+      {
+       "x": "Frauenkirche steht links. Das Bild ist gespiegelt.",
+       "ok": true
+      },
+      {
+       "x": "Frauenkirche steht rechts. Das Bild stimmt."
+      }
+     ],
+     "stab": 10,
+     "fail": -15,
+     "ok": [
+      {
+       "t": "say",
+       "s": "M",
+       "x": "Gespiegelt! Das war nicht Kontrolle. Das war Vogl. Er ist in unserem Funk.",
+       "id": "s4_08_M"
+      }
+     ],
+     "no": [
+      {
+       "t": "say",
+       "s": "M",
+       "x": "Nein, schau doch! Die Kirche steht links. Das Bild ist gespiegelt. Das war Vogl in unserem Funk.",
+       "id": "s4_09_M"
+      }
+     ]
+    },
+    {
+     "t": "say",
+     "s": "FX",
+     "x": "Ein Knacken in der Leitung.",
+     "cue": "static"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "{cs}, hier die echte Kontrolle. Ich hatte Sie drei Minuten verloren. Ab sofort sage ich vor jedem Befehl ein Codewort. Das Codewort ist Isartor.",
+     "id": "s4_10_K"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Er weiß, dass wir die Rolle haben. Weinstraße, dann rechts in die Perusastraße. Zur Residenz.",
+     "cue": "pfiff",
+     "id": "s4_11_M"
+    }
+   ],
+   "walk": "Geht über die Weinstraße und die Perusastraße in die Residenzstraße. Haltet bei den Bronzelöwen vor der Residenz."
+  },
+  {
+   "id": "s5",
+   "no": 5,
+   "place": "Residenz",
+   "title": "Der Tausch",
+   "time": "12:36",
+   "where": "Bronzelöwen am Portal der Residenz, Residenzstraße",
+   "lat": 48.14045,
+   "lon": 11.5777,
+   "hero": "map",
+   "steps": [
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Codewort Isartor. {cs}, Vogls Bote steht am Portal der Residenz. Er wartet auf einen Polizeimelder. Die Übergabe kommt gleich.",
+     "id": "s5_01_K"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Siehst du die Löwen am Portal? Die Leute reiben ihnen die Nase, das bringt Glück. Ich geh hin und reib eine. Wenn der Bote zu mir schaut, tauschst du die Dosen.",
+     "id": "s5_02_M"
+    },
+    {
+     "t": "task",
+     "kind": "timing",
+     "label": "Der Tausch",
+     "q": "Tippe genau dann, wenn die Nadel im hellen Feld ist. Drei Versuche.",
+     "stab": 10,
+     "fail": -10,
+     "ok": [
+      {
+       "t": "say",
+       "s": "M",
+       "x": "Getauscht! Die echte Rolle steckt in seiner Tasche. Die Polizei bekommt die Wahrheit.",
+       "id": "s5_03_M"
+      }
+     ],
+     "no": [
+      {
+       "t": "say",
+       "s": "M",
+       "x": "Er hat fast hingesehen. Ich hab's übernommen. Getauscht, aber das war knapp.",
+       "id": "s5_04_M"
+      }
+     ]
+    },
+    {
+     "t": "say",
+     "s": "FX",
+     "x": "Der Pfiff. Er bricht ab. Schritte direkt hinter dir.",
+     "cue": "pfiff"
+    },
+    {
+     "t": "say",
+     "s": "V",
+     "x": "Nicht schlecht, {cs}. Wirklich nicht schlecht.",
+     "id": "s5_05_V"
+    },
+    {
+     "t": "say",
+     "s": "V",
+     "x": "Geschichte ist ein Negativ. Man kann sie neu entwickeln. Gib mir meine Rolle zurück, und Mara kommt heil nach Hause. Wenn ich das Zeitfenster schließe, hat sie keinen Rückweg mehr.",
+     "id": "s5_06_V"
+    },
+    {
+     "t": "choice",
+     "q": "Vogls Angebot",
+     "o": [
+      {
+       "x": "Nein. Wir ändern nichts.",
+       "stab": 10,
+       "then": [
+        {
+         "t": "say",
+         "s": "V",
+         "x": "Prinzipien. Hatte ich auch mal. Wir sehen uns, {cs}.",
+         "id": "s5_07_V"
+        },
+        {
+         "t": "say",
+         "s": "FX",
+         "x": "Schritte entfernen sich im Gedränge.",
+         "cue": "steps"
+        }
+       ]
+      },
+      {
+       "x": "Deal. Hier ist deine Rolle.",
+       "stab": -20,
+       "flag": "deal",
+       "then": [
+        {
+         "t": "say",
+         "s": "V",
+         "x": "Kluge Entscheidung. Und danke. Eine Kopie meiner Bilder ist immer nützlich.",
+         "id": "s5_08_V"
+        },
+        {
+         "t": "say",
+         "s": "M",
+         "x": "Er hat gelogen! Ich hab meinen Rückweg nie verloren. Und jetzt hat er seine Fälschung wieder.",
+         "id": "s5_09_M"
+        },
+        {
+         "t": "say",
+         "s": "K",
+         "x": "Zu spät, um ihn zu stoppen. Die echte Rolle ist trotzdem bei der Polizei. Weiter, {cs}.",
+         "id": "s5_10_K"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "say",
+     "s": "P",
+     "x": "Halt! Hier ist abgesperrt. Woher kommt der Zug?",
+     "id": "s5_11_P"
+    },
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Vom Marienplatz, über die Perusastraße. Gleich sind sie hier.",
+     "id": "s5_12_M"
+    },
+    {
+     "t": "say",
+     "s": "P",
+     "x": "Dann an die Wand mit euch. Und bleibt da.",
+     "id": "s5_13_P"
+    }
+   ],
+   "walk": "Geht ein paar Schritte weiter zur Gedenktafel an der Residenzwand, gegenüber der Feldherrnhalle, neben dem Durchgang zum Kaiserhof."
+  },
+  {
+   "id": "s6",
+   "no": 6,
+   "place": "Feldherrnhalle",
+   "title": "Zeitfenster",
+   "time": "12:45",
+   "where": "Gedenktafel an der Residenz, gegenüber der Feldherrnhalle",
+   "lat": 48.14135,
+   "lon": 11.57735,
+   "hero": "map",
+   "steps": [
+    {
+     "t": "say",
+     "s": "FX",
+     "x": "Rufe. Schüsse in der Ferne. Dann Stille.",
+     "cue": "shots"
+    },
+    {
+     "t": "say",
+     "s": "A",
+     "x": "Archiv. Gegen 12:45 Uhr stoppt eine Kette der Bayerischen Landespolizei den Zug vor der Feldherrnhalle. Es fallen Schüsse. Vier Polizisten sterben, außerdem mehr als ein Dutzend Putschisten und ein unbeteiligter Kellner. Hitler flieht und wird zwei Tage später verhaftet. Der Putsch ist gescheitert.",
+     "id": "s6_01_A"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Zeitlinie hält. {cs}, bevor wir Sie rausholen: Drehen Sie sich zur Wand der Residenz.",
+     "id": "s6_02_K"
+    },
+    {
+     "t": "task",
+     "kind": "read",
+     "label": "Ein Moment",
+     "q": "Nehmt euch einen Moment und lest die vier Namen auf der Tafel.",
+     "names": [
+      "Friedrich Fink",
+      "Nikolaus Hollweg",
+      "Max Schobert",
+      "Rudolf Schraut"
+     ],
+     "stab": 0,
+     "ok": [
+      {
+       "t": "say",
+       "s": "M",
+       "x": "Die vier haben heute gehalten, was du geschützt hast. Ohne Zeitreise. Ohne zweite Chance.",
+       "id": "s6_03_M"
+      }
+     ]
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Das Zeitfenster öffnet sich in der schmalen Gasse hinter der Feldherrnhalle. Viscardigasse. Gehen Sie hin, wenn Sie bereit sind.",
+     "id": "s6_04_K"
+    },
+    {
+     "t": "say",
+     "s": "A",
+     "x": "Archiv. Nach 1933 wird die Feldherrnhalle zum NS-Ehrenmal mit Wache. Wer vorbeigeht, muss den Hitlergruß zeigen. Viele Münchner nehmen deshalb den Umweg durch die Viscardigasse. Im Volksmund heißt sie bald Drückebergergassl.",
+     "id": "s6_05_A"
+    },
+    {
+     "t": "ending"
+    }
+   ],
+   "walk": ""
+  }
+ ],
+ "endings": {
+  "gold": {
+   "min": 85,
+   "title": "Saubere Mission",
+   "steps": [
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Ich komm mit. Mein Job hier ist erledigt.",
+     "id": "end_gold_01_M"
+    },
+    {
+     "t": "jump"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Willkommen zurück, Agenten. Zeitlinie stabil. Vogl ist irgendwo da draußen, aber heute haben Sie gewonnen.",
+     "id": "end_gold_02_K"
+    }
+   ]
+  },
+  "silber": {
+   "min": 55,
+   "title": "Mara bleibt",
+   "steps": [
+    {
+     "t": "say",
+     "s": "M",
+     "x": "Geh du vor. Ich bleib noch. Vogl hat Spuren hinterlassen, die muss jemand verwischen.",
+     "id": "end_silber_01_M"
+    },
+    {
+     "t": "jump"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Willkommen zurück, {cs}. Wir holen Mara. Versprochen. Das ist Ihre nächste Mission.",
+     "id": "end_silber_02_K"
+    }
+   ]
+  },
+  "knapp": {
+   "min": 0,
+   "title": "Riss in der Zeit",
+   "steps": [
+    {
+     "t": "jump"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Sie sind zurück, {cs}. Aber irgendwas stimmt nicht. Gehen Sie mal zum Isartor und schauen Sie auf die Uhr.",
+     "id": "end_knapp_01_K"
+    },
+    {
+     "t": "say",
+     "s": "K",
+     "x": "Sie läuft vorwärts.",
+     "id": "end_knapp_02_K"
+    }
+   ]
+  }
+ }
+}
