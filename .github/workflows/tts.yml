@@ -51,7 +51,11 @@ jobs:
         if: ${{ github.event.inputs.neue_stimmen == 'true' }}
         run: rm -rf audio/_ref
       - name: Stimmen entwerfen
-        run: python tts/generate.py --design-only
+        env:
+          DESIGN_DTYPE: float32
+        run: |
+          free -h; nproc; lscpu | grep -i -E 'model name|flags' | cut -c1-200
+          python -u tts/generate.py --design-only
       - uses: actions/upload-artifact@v4
         with:
           name: referenzen
@@ -86,7 +90,7 @@ jobs:
           name: referenzen
           path: audio/_ref
       - name: Zeilen sprechen
-        run: python tts/generate.py --skip-design --only ${{ matrix.teil }}
+        run: python -u tts/generate.py --skip-design --only ${{ matrix.teil }}
       - uses: actions/upload-artifact@v4
         with:
           name: audio-${{ matrix.teil }}
