@@ -1,7 +1,7 @@
 name: App veroeffentlichen
 
 # Holt das Luftbild, baut die App und veroeffentlicht sie auf GitHub Pages.
-# Voraussetzung (einmalig): Settings > Pages > Source: GitHub Actions
+# Voraussetzung (einmalig, erledigt): Settings > Pages > Source: GitHub Actions
 on:
   workflow_dispatch:
   push:
