@@ -1,0 +1,32 @@
+name: Archivbilder sammeln
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/commons.py"
+      - ".github/workflows/commons.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sammeln:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pillow
+      - name: Bilder von Wikimedia Commons holen
+        run: python -u tools/commons.py
+      - name: Ins Repo speichern
+        run: |
+          git config user.name "commons-bot"
+          git config user.email "commons-bot@users.noreply.github.com"
+          git pull -q --rebase || true
+          git add media/commons
+          git commit -m "Archivbilder von Wikimedia Commons" || echo "Nichts Neues"
+          git push
